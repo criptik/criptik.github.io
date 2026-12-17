@@ -1,0 +1,73 @@
+<!-- Post Introduction -->
+<p>Welcome to this interactive post! Use the buttons below to switch between different views of the quarterly sales data.</p>
+
+<!-- View Switcher Controls -->
+<div id="view-controls" style="margin-bottom: 16px;">
+  <button onclick="switchView('table')" id="btn-table" style="padding: 8px 14px; cursor: pointer; font-weight: bold; background-color: #0066cc; color: white; border: none; border-radius: 4px;">Table View</button>
+  <button onclick="switchView('cards')" id="btn-cards" style="padding: 8px 14px; cursor: pointer; background-color: #e0e0e0; color: #333; border: none; border-radius: 4px;">Card View</button>
+</div>
+
+<!-- View 1: Table View (Visible by default) -->
+<div id="view-table">
+  <table border="1" cellpadding="8" cellspacing="0" style="width: 100%; border-collapse: collapse; text-align: left;">
+    <thead style="background-color: #f4f4f4;">
+      <tr>
+        <th>Region</th>
+        <th>Units Sold</th>
+        <th>Revenue</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>North</td>
+        <td>1,240</td>
+        <td>$24,800</td>
+      </tr>
+      <tr>
+        <td>South</td>
+        <td>980</td>
+        <td>$19,600</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- View 2: Card View (Hidden by default) -->
+<div id="view-cards" style="display: none;">
+  <div style="border: 1px solid #ccc; padding: 12px; margin-bottom: 10px; border-radius: 6px;">
+    <h4 style="margin: 0 0 6px 0;">North Region</h4>
+    <p style="margin: 0;"><strong>Units Sold:</strong> 1,240 | <strong>Revenue:</strong> $24,800</p>
+  </div>
+  <div style="border: 1px solid #ccc; padding: 12px; border-radius: 6px;">
+    <h4 style="margin: 0 0 6px 0;">South Region</h4>
+    <p style="margin: 0;"><strong>Units Sold:</strong> 980 | <strong>Revenue:</strong> $19,600</p>
+  </div>
+</div>
+
+<!-- JavaScript to Handle View Switching -->
+<script>
+//<![CDATA[
+function switchView(selectedView) {
+  const tableDiv = document.getElementById('view-table');
+  const cardsDiv = document.getElementById('view-cards');
+  const btnTable = document.getElementById('btn-table');
+  const btnCards = document.getElementById('btn-cards');
+
+  if (selectedView === 'table') {
+    tableDiv.style.display = 'block';
+    cardsDiv.style.display = 'none';
+    btnTable.style.backgroundColor = '#0066cc';
+    btnTable.style.color = 'white';
+    btnCards.style.backgroundColor = '#e0e0e0';
+    btnCards.style.color = '#333';
+  } else {
+    tableDiv.style.display = 'none';
+    cardsDiv.style.display = 'block';
+    btnCards.style.backgroundColor = '#0066cc';
+    btnCards.style.color = 'white';
+    btnTable.style.backgroundColor = '#e0e0e0';
+    btnTable.style.color = '#333';
+  }
+}
+//]]>
+</script>
